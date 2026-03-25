@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Tasfia 🎀</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        :root {
+            --soft-pink: #ffdae0;
+            --ribbon-pink: #ff85a2;
+            --deep-rose: #ff4d6d;
+            --text-brown: #5d4037;
+        }
+
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fff0f3 0%, #ffdae0 100%);
+            color: var(--text-brown);
+            display: flex; flex-direction: column; align-items: center;
+            min-height: 100vh; overflow-x: hidden;
+        }
+
+        .bg-ribbon {
+            position: fixed; font-size: 1.5rem; z-index: -1; opacity: 0.6;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(15deg); }
+        }
+
+        header { text-align: center; padding: 40px 20px 10px; }
+        h1 { font-family: 'Dancing Script', cursive; font-size: 3.5rem; color: var(--ribbon-pink); margin: 0; text-shadow: 2px 2px 0px white; }
+
+        .main-container {
+            background: rgba(255, 255, 255, 0.9);
+            width: 85%; max-width: 500px;
+            border-radius: 40px; padding: 30px;
+            box-shadow: 0 15px 40px rgba(255, 133, 162, 0.2);
+            text-align: center; margin-top: 20px; border: 3px solid #fff;
+        }
+
+        .gift-button, .game-start-btn, .extra-btn {
+            background: var(--ribbon-pink); color: white; border: none;
+            padding: 12px 30px; border-radius: 50px; font-weight: 600;
+            cursor: pointer; transition: 0.3s; margin: 10px 0; width: 80%;
+        }
+
+        .gift-button:hover, .extra-btn:hover { transform: scale(1.05); background: #ff5c8a; }
+
+        #hiddenMessage { max-height: 0; overflow: hidden; transition: all 0.8s ease; background: #fffafa; border-radius: 20px; }
+        #hiddenMessage.show { max-height: 2500px; padding: 20px; border: 2px solid var(--soft-pink); margin-top: 20px; }
+
+        .activity-section { display: none; margin-top: 20px; animation: fadeIn 1s; }
+        
+        .game-board { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 20px; }
+        .card { background: var(--soft-pink); height: 80px; display: flex; align-items: center; justify-content: center; border-radius: 15px; cursor: pointer; color: transparent; transition: 0.3s; }
+        .card.flipped { background: white; color: var(--deep-rose); border: 2px solid var(--ribbon-pink); font-weight: bold; font-size: 0.9rem; }
+
+        .photo-frame {
+            border: 10px solid white; outline: 2px solid var(--soft-pink);
+            width: 200px; height: auto; min-height: 250px; object-fit: cover;
+            margin: 20px auto; display: block; box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* 🎀 Birthday Card with Floating Animation 🎀 */
+        .birthday-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 15px 35px rgba(255, 133, 162, 0.3);
+            border: 2px solid var(--soft-pink);
+            text-align: center;
+            display: none;
+            position: relative;
+            animation: cardFloat 3s infinite ease-in-out, fadeIn 1s;
+        }
+
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* 🎀 Pokkie Rain Animation 🎀 */
+        .pokkie-rain {
+            position: absolute;
+            top: -20px;
+            font-size: 1.2rem;
+            animation: rain 4s linear forwards;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        @keyframes rain {
+            to { transform: translateY(400px); opacity: 0; }
+        }
+
+        #heartZone { height: 150px; background: white; position: relative; overflow: hidden; border-radius: 15px; border: 1px dashed var(--ribbon-pink); }
+        .heart-drop { position: absolute; cursor: pointer; font-size: 1.5rem; transition: top 3s linear; }
+
+        .box { background: white; padding: 8px; border-radius: 12px; min-width: 60px; border: 1px solid var(--soft-pink); }
+        .box span { display: block; font-weight: bold; font-size: 1.2rem; color: var(--ribbon-pink); }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="bg-ribbon" style="top: 10%; left: 10%;">🎀</div>
+    <div class="bg-ribbon" style="top: 20%; right: 15%;">🎀</div>
+    <div class="bg-ribbon" style="bottom: 20%; left: 20%;">🎀</div>
+
+    <header>
+        <h1>Happy Birthday, Tasfia! 🎀</h1>
+    </header>
+
+    <div class="main-container">
+        <p>"To my favorite person in the world! ❤️"</p>
+        <button class="gift-button" id="ribbonBtn" onclick="revealSurprise()">Click for a Surprise 🎀</button>
+        
+        <div id="hiddenMessage">
+            <h3 style="color: var(--ribbon-pink); font-family: 'Dancing Script', cursive; font-size: 1.8rem;">To My Pokkie Bandhobi 💌</h3>
+            <p id="subText">Ready for some cute birthday activities?</p>
+            
+            <div id="memorySection">
+                <button class="game-start-btn" id="startMemBtn" onclick="startMemoryGame()">1. Play Memory Match 🎀</button>
+                <div class="game-board" id="board" style="display:none;"></div>
+            </div>
+
+            <div id="heartSection" class="activity-section">
+                <button class="extra-btn" onclick="startHeartGame()">2. Catch My Love ❤️</button>
+                <div id="heartZone" style="display:none;"><p style="font-size:0.7rem">Catch 5 hearts!</p></div>
+            </div>
+
+            <div id="photoSection" class="activity-section">
+                <button class="extra-btn" onclick="revealPhoto()">3. Your Birthday Glow ✨</button>
+                <div id="photoContent" style="display:none;">
+                    <img src="https://lh3.googleusercontent.com/u/0/d/18BgwBrZTSkcmNUcXJjJeUoMKRoPnx0Ku=w1000-h1000" class="photo-frame" alt="Tasfia">
+                    <p style="font-family:'Dancing Script'; font-size:1.5rem; color:var(--deep-rose);">"You are the prettiest, Tasfia! 🎀"</p>
+                </div>
+            </div>
+
+            <div id="victoryMessage" class="birthday-card">
+                <div id="rainContainer"></div>
+                <div style="background: var(--ribbon-pink); color: white; display: inline-block; padding: 5px 20px; border-radius: 20px; margin-bottom: 20px; font-size: 0.8rem;">A SPECIAL WISH FOR</div>
+                <h3 style="color: var(--deep-rose); font-family: 'Dancing Script', cursive; font-size: 2.2rem; margin: 0;">Cute Pokkie 🎀</h3>
+                <p style="font-style: italic; color: #7a6e6e; margin: 20px 0;">"You are more than just my pokkie bandhobi, you are my peace, my smile, and my favorite memory."</p>
+                <p style="font-size: 1rem; color: var(--text-brown);">Happy Birthday, beautiful! ✨</p>
+            </div>
+        </div>
+
+        <div class="countdown-wrap" style="display:flex; justify-content:center; gap:10px; margin-top:30px;">
+            <div class="box"><span id="days">00</span>days</div>
+            <div class="box"><span id="hours">00</span>hrs</div>
+            <div class="box"><span id="minutes">00</span>min</div>
+            <div class="box"><span id="seconds">00</span>sec</div>
+        </div>
+    </div>
+
+    <footer>Made with love for Tasfia 🎀</footer>
+
+    <script>
+        function revealSurprise() {
+            document.getElementById('hiddenMessage').classList.add('show');
+            document.getElementById('ribbonBtn').style.display = 'none';
+            confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+        }
+
+        const words = ['Smile', 'Bestie', 'Smile', 'Bestie', 'Cute', 'Forever', 'Cute', 'Forever'];
+        let flipped = [];
+        let matches = 0;
+
+        function startMemoryGame() {
+            const board = document.getElementById('board');
+            board.style.display = 'grid'; board.innerHTML = '';
+            document.getElementById('startMemBtn').style.display = 'none';
+            words.sort(() => Math.random() - 0.5);
+            words.forEach(word => {
+                const card = document.createElement('div');
+                card.classList.add('card'); card.innerHTML = word;
+                card.onclick = () => {
+                    if (flipped.length < 2 && !card.classList.contains('flipped')) {
+                        card.classList.add('flipped'); flipped.push(card);
+                        if (flipped.length === 2) {
+                            if (flipped[0].innerHTML === flipped[1].innerHTML) {
+                                matches++; flipped = [];
+                                if (matches === 4) {
+                                    confetti(); document.getElementById('heartSection').style.display = 'block';
+                                }
+                            } else {
+                                setTimeout(() => { flipped.forEach(c => c.classList.remove('flipped')); flipped = []; }, 600);
+                            }
+                        }
+                    }
+                };
+                board.appendChild(card);
+            });
+        }
+
+        let score = 0;
+        function startHeartGame() {
+            const zone = document.getElementById('heartZone');
+            zone.style.display = 'block'; score = 0;
+            const timer = setInterval(() => {
+                if (score >= 5) { clearInterval(timer); return; }
+                const h = document.createElement('div');
+                h.className = 'heart-drop'; h.innerHTML = '❤️';
+                h.style.left = Math.random() * 90 + '%'; h.style.top = '-20px';
+                zone.appendChild(h);
+                setTimeout(() => h.style.top = '130px', 100);
+                h.onclick = () => {
+                    score++; h.remove();
+                    if (score === 5) { confetti(); document.getElementById('photoSection').style.display = 'block'; }
+                };
+            }, 1000);
+        }
+
+        function revealPhoto() {
+            document.getElementById('photoContent').style.display = 'block';
+            document.getElementById('victoryMessage').style.display = 'block';
+            confetti({ particleCount: 200, spread: 100 });
+            
+            // 🎀 Pokkie Rain Function 🎀
+            const rainContainer = document.getElementById('rainContainer');
+            for(let i=0; i<20; i++) {
+                setTimeout(() => {
+                    const pokkie = document.createElement('div');
+                    pokkie.className = 'pokkie-rain';
+                    pokkie.innerHTML = '🎀';
+                    pokkie.style.left = Math.random() * 100 + '%';
+                    rainContainer.appendChild(pokkie);
+                    setTimeout(() => pokkie.remove(), 4000);
+                }, i * 200);
+            }
+
+            setTimeout(() => {
+                window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+            }, 800);
+        }
+
+        const bday = new Date("November 20, 2026 00:00:00").getTime();
+        setInterval(() => {
+            const diff = bday - new Date().getTime();
+            document.getElementById("days").innerText = Math.floor(diff / 86400000);
+            document.getElementById("hours").innerText = Math.floor((diff % 86400000) / 3600000);
+            document.getElementById("minutes").innerText = Math.floor((diff % 3600000) / 60000);
+            document.getElementById("seconds").innerText = Math.floor((diff % 60000) / 1000);
+        }, 1000);
+    </script>
+</body>
+</html>
